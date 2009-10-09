@@ -33,7 +33,7 @@ Uhh... okay.
 mag@lenny:~/prog/my_new_project$ blog add
 }}}
 
-At this point, an editor pops up and I write my blog entry. You can specify which editor to use in the EDITOR environmental variable. The first line of your blog entry must be the title of the entry, in this case "Welcome".
+At this point, an editor pops up and you can write your blog entry in [[http://daringfireball.net/projects/markdown/|Markdown]] syntax. You can specify which editor to use in the EDITOR environmental variable. The first line of your blog entry must be the title of the entry, in this case "Welcome".
 
 {{{
 Wrote /home/mag/prog/my_new_project/blog/01-2009-10-10-Welcome.md
@@ -64,7 +64,7 @@ This is not a dry run. Updates will happen
 Adding 01-2009-10-10-Welcome.md
 }}}
 
-Voilà!
+Voilà! Notice that the second time, {{{blog publish}}} doesn't need you to answer any questions.
 
 
 == DeprecationWarning ==
