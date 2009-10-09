@@ -11,3 +11,69 @@ While there are certainly a lot of good blogging services available, as far as I
 This project aims to remedy this situation.
 
 
+== Example session ==
+
+Start a brand new project:
+
+{{{
+mag@lenny:~/prog$ mkdir my_new_project
+mag@lenny:~/prog$ cd my_new_project/
+}}}
+
+Now, establish a blog for this project:
+
+{{{
+mag@lenny:~/prog/my_new_project$ blog init
+Now use "blog add" to add a blog entry!
+}}}
+
+Uhh... okay.
+
+{{{
+mag@lenny:~/prog/my_new_project$ blog add
+}}}
+
+At this point, an editor pops up and I write my blog entry. You can specify which editor to use in the EDITOR environmental variable. The first line of your blog entry must be the title of the entry, in this case "Welcome".
+
+{{{
+Wrote /home/mag/prog/my_new_project/blog/01-2009-10-10-Welcome.md
+}}}
+
+Then comes the magic -- publishing to blogger.com. You will be asked for the things {{{blog}}} needs to know the first time you do this. The necessary values will be remembered and due to [[http://code.google.com/apis/gdata/|Google's Data API]] this does not include your password. The values will be stored in {{{~/.blog.user}}} and {{{.blog}}}.
+
+As of now you need to create the blog you want to publish to over at blogger.com yourself first.
+
+{{{
+mag@lenny:~/prog/my_new_project$ blog publish
+Blogger.com (Google) ID: my_blogger_id
+Password for my_blogger_id:
+ [0] my new project
+ [...] my other blogs
+ [n]: Create a new blog (not implemented)
+Please choose which blog to publish to: 0
+This is a dry run. Nothing will be sent to blogger.com
+Use command line argument --write to disable dry run
+Adding 01-2009-10-10-Welcome.md
+}}}
+
+{{{blog publish}}} will only show you what it wants to do. If this seems agreeable, run {{{blog publish --write}}} (or {{{blog publish -w}}}):
+
+{{{
+mag@lenny:~/prog/my_new_project$ blog publish --write
+This is not a dry run. Updates will happen
+Adding 01-2009-10-10-Welcome.md
+}}}
+
+Voilà!
+
+
+== DeprecationWarning ==
+
+Due to [[http://code.google.com/p/gdata-python-client/issues/detail?id=236|a known issue in python-gdata]] (Google's Data API library for Python), this warning can appear when running {{{blog}}}:
+
+{{{
+/var/lib/python-support/python2.6/gdata/tlslite/utils/cryptomath.py:9:
+DeprecationWarning: the sha module is deprecated; use the hashlib module instead
+}}}
+
+This is harmless and will disappear with the fixed version of python-gdata.
