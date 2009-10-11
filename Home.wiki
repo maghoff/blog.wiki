@@ -72,11 +72,10 @@ As of now you need to create the blog you want to publish to over at blogger.com
 
 {{{
     ~/prog/my_new_project$ blog publish
-    Blogger.com (Google) ID: my_blogger_id
-    Password for my_blogger_id:
+    Google ID: my_blogger_id
+    Password for Google ID "my_blogger_id":
      [0] my new project
      [...] my other blogs
-     [n]: Create a new blog (not implemented)
     Please choose which blog to publish to: 0
     This is a dry run. Nothing will be sent to blogger.com
     Use command line argument --write to disable dry run
