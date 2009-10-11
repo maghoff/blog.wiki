@@ -35,7 +35,7 @@ You should have {{{blog.py}}} available as {{{blog}}} in your path, so if you ha
 ln -s `pwd`/blog/blog.py ~/bin/blog
 }}}
 
-//If you want to help, I would appreciate tips on how to create a .deb-package for doing this automatically.//
+//If you want to help, I would appreciate tips on how to create a .deb-package for doing this automatically.// (See <<issue 1>>)
 
 
 == Example session ==
@@ -68,7 +68,7 @@ At this point, an editor pops up and you can write your blog entry in [[http://d
 
 Then comes the magic -- publishing to blogger.com. You will be asked for the things {{{blog}}} needs to know the first time you do this. The necessary values will be remembered and due to [[http://code.google.com/apis/gdata/|Google's Data API]] this does not include your password. The values will be stored in {{{~/.blog.user}}} and {{{.blog}}}.
 
-As of now you need to create the blog you want to publish to over at blogger.com yourself first.
+As of now you need to create the blog you want to publish to over at blogger.com yourself first. (See <<issue 2>>)
 
 {{{
     ~/prog/my_new_project$ blog publish
@@ -103,3 +103,10 @@ DeprecationWarning: the sha module is deprecated; use the hashlib module instead
 }}}
 
 This is harmless and will disappear with the fixed version of python-gdata.
+
+
+== Possible short term improvements ==
+
+ * <<issue 1>>: Proper packaging (possibly for things other than Ubuntu, but that's not important to me)
+ * <<issue 2>>: Having "blog publish" give you the option of creating a new blog
+ * A choice of interfaces, for example a [[http://techbase.kde.org/Development/Tutorials/Shell_Scripting_with_KDE_Dialogs|KDialog]]-based one, but most importantly an internal [[http://en.wikipedia.org/wiki/Service_provider_interface|SPI]] for realizing it
