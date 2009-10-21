@@ -11,6 +11,8 @@ While there are certainly a lot of good blogging tools and services available, a
 
 This project aims to remedy this situation.
 
+Additionally, this project tries to make it easy to author a blog along with developing a programming project. I find this useful as a powerful sort of [[http://c2.com/cgi/wiki?RubberDucking|rubber ducking]]. You even get to have a potential audience!
+
 
 == Install ==
 
