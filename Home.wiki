@@ -15,29 +15,20 @@ This project aims to remedy this situation.
 
 == Install ==
 
-You need some dependencies that you might be able to install like this:
-
-{{{
-sudo apt-get install \
-    mercurial \
-    python \
-    python-gdata \
-    markdown
-}}}
+You need [[http://www.selenic.com/mercurial/|Mercurial]] ({{{sudo apt-get install mercurial}}}, for example)
 
 Then, from a suitable directory:
 
 {{{
-hg clone http://bitbucket.org/maghoff/blog
+    hg clone http://bitbucket.org/maghoff/blog
+    cd blog
+    cat install.sh # Consider what this script does, then
+    ./install.sh
 }}}
 
-You should have {{{blog.py}}} available as {{{blog}}} in your path, so if you have for example {{{~/bin}}} in your path, this should work:
+Now, you should have the command {{{blog}}} available to you.
 
-{{{
-ln -s `pwd`/blog/blog.py ~/bin/blog
-}}}
-
-//If you want to help, I would appreciate tips on how to create a .deb-package for doing this automatically.// (See <<issue 1>>)
+//If you want to help, I would appreciate tips on how to create a .deb-package for this.// (See <<issue 1>>)
 
 
 == Example session ==
@@ -71,6 +62,8 @@ At this point, an editor pops up and you can write your blog entry in [[http://d
 Then comes the magic -- publishing to blogger.com. You will be asked for the things {{{blog}}} needs to know the first time you do this. The necessary values will be remembered and due to [[http://code.google.com/apis/gdata/|Google's Data API]] this does not include your password. The values will be stored in {{{~/.blog.user}}} and {{{.blog}}}.
 
 As of now you need to create the blog you want to publish to over at blogger.com yourself first. (See <<issue 2>>)
+
+By default, blogger.com will turn all newline characters into <br/> tags. This is bad mojo. To avoid it, go to the web interface at blogger.com, find the "Settings" for your chosen blog, select the "Formatting"-page and set "Convert line breaks" to "No".
 
 {{{
     ~/prog/my_new_project$ blog publish
@@ -107,9 +100,17 @@ DeprecationWarning: the sha module is deprecated; use the hashlib module instead
 This is harmless and will disappear with the fixed version of python-gdata.
 
 
+== Compatibility ==
+
+This has been tested and found working on Ubuntu 9.04 and 9.10.
+
+However, at its core it is fairly cross-platform compatible Python, so it should be fairly easy to make it work even on significantly different platforms.
+
+
 == Possible short term improvements ==
 
  * <<issue 1>>: Proper packaging (possibly for things other than Ubuntu, but that's not important to me)
  * A choice of interfaces, for example a [[http://techbase.kde.org/Development/Tutorials/Shell_Scripting_with_KDE_Dialogs|KDialog]]-based one, but most importantly an internal [[http://en.wikipedia.org/wiki/Service_provider_interface|SPI]] for realizing it
  * Consider the security implications of storing the authentication token in plain text in a file readable to all users (if you care, you probably want to {{{chmod 0600 ~/.blog.user}}})
  * Possibility to dump a blogger.com-blog to disk and continue blogging to it -- to change workflow from web-based to bftrou-based
+ * Interactive mode for {{{blog publish}}}, so it doesn't have to evaluate everything twice
