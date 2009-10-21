@@ -7,7 +7,6 @@ While there are certainly a lot of good blogging tools and services available, a
  * Free and robust hosting
  * Ownership of the blog contents in an available format (databases can be quite obscure)
  * Proper revision control
- * Integration with a programming project
  * Markdown syntax (important to me)
 
 This project aims to remedy this situation.
