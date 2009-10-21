@@ -1,5 +1,7 @@
 == Blogging for the rest of us ==
 
+**Purpose:** //Author and maintain your blogger.com-blog as text-files in your favourite source control management tool.//
+
 While there are certainly a lot of good blogging services available, as far as I know all of them fail to provide all of the following:
 
  * Ownership of the blog contents in an available format (databases can be quite obscure)
