@@ -2,12 +2,12 @@
 
 **Purpose:** //Author and maintain your blogger.com-blog as text-files in your favourite source control management tool.//
 
-While there are certainly a lot of good blogging services available, as far as I know all of them fail to provide all of the following:
+While there are certainly a lot of good blogging tools and services available, as far as I know all of them fail to provide all of the following:
 
+ * Free and robust hosting
  * Ownership of the blog contents in an available format (databases can be quite obscure)
  * Proper revision control
  * Integration with a programming project
- * Free and robust hosting
  * Markdown syntax (important to me)
 
 This project aims to remedy this situation.
