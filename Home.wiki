@@ -110,7 +110,6 @@ This is harmless and will disappear with the fixed version of python-gdata.
 == Possible short term improvements ==
 
  * <<issue 1>>: Proper packaging (possibly for things other than Ubuntu, but that's not important to me)
- * <<issue 2>>: Having "blog publish" give you the option of creating a new blog
  * A choice of interfaces, for example a [[http://techbase.kde.org/Development/Tutorials/Shell_Scripting_with_KDE_Dialogs|KDialog]]-based one, but most importantly an internal [[http://en.wikipedia.org/wiki/Service_provider_interface|SPI]] for realizing it
  * Consider the security implications of storing the authentication token in plain text in a file readable to all users (if you care, you probably want to {{{chmod 0600 ~/.blog.user}}})
  * Possibility to dump a blogger.com-blog to disk and continue blogging to it -- to change workflow from web-based to bftrou-based
